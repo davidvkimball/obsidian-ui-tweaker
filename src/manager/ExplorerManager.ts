@@ -208,6 +208,7 @@ export class ExplorerManager {
 			'New note': 'newNote',
 			'New folder': 'newFolder',
 			'Change sort order': 'sortOrder',
+			'Sort': 'sortOrder', // Obsidian 1.16 renamed the button
 			'Auto-reveal current file': 'autoReveal',
 			'Collapse all': 'collapseAll',
 			'Expand all': 'collapseAll', // Both map to same key
@@ -272,6 +273,8 @@ export class ExplorerManager {
 				return true;
 			}
 		);
+
+		this.mergeRenamedSortButton();
 
 		// Get saved items from settings
 		const savedItems = this.plugin.settings.explorerButtonItems || [];
@@ -363,6 +366,25 @@ export class ExplorerManager {
 			this.plugin.settings.explorerButtonItems.push(...newItems);
 			void this.plugin.saveSettings();
 		}
+	}
+
+	/**
+	 * UI Tweaker 0.4.10 and earlier did not recognize the sort button on Obsidian 1.16, where its label changed to "Sort", and saved it as a second, external button. Fold that entry back into the native one, keeping it hidden if either was.
+	 */
+	private mergeRenamedSortButton(): void {
+		const items = this.plugin.settings.explorerButtonItems || [];
+		const duplicate = items.find(item => item.id === 'external-sort' && item.type === 'external');
+		if (!duplicate) return;
+
+		const native = items.find(item => item.id === 'native-sortOrder');
+		if (native) {
+			native.hidden = Boolean(native.hidden || duplicate.hidden);
+			items.splice(items.indexOf(duplicate), 1);
+		} else {
+			duplicate.id = 'native-sortOrder';
+			duplicate.type = 'native';
+		}
+		void this.plugin.saveSettings();
 	}
 
 	/**
@@ -644,6 +666,7 @@ export class ExplorerManager {
 			'New note': { icon: 'lucide-edit', key: 'newNote' },
 			'New folder': { icon: 'lucide-folder-plus', key: 'newFolder' },
 			'Change sort order': { icon: 'lucide-sort-asc', key: 'sortOrder' },
+			'Sort': { icon: 'lucide-sort-asc', key: 'sortOrder' }, // Obsidian 1.16 renamed the button
 			'Auto-reveal current file': { icon: 'lucide-gallery-vertical', key: 'autoReveal' },
 			'Collapse all': { icon: 'lucide-chevrons-up-down', key: 'collapseAll' },
 		};

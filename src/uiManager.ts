@@ -462,7 +462,7 @@ export class UIManager {
 		{ settingKey: 'collapseAllButton', containerSelector: '.clickable-icon.nav-action-button', icons: ['lucide-chevrons-up-down', 'lucide-chevrons-down-up'] },
 		{ settingKey: 'readingModeButton', containerSelector: '.view-header .clickable-icon.view-action', icons: ['lucide-book-open', 'lucide-edit-3'] },
 		{ settingKey: 'bookmarkedButton', containerSelector: '.view-header .clickable-icon.view-action', icons: ['lucide-bookmark'] },
-		{ settingKey: 'searchSettingsButton', containerSelector: '.search-row .clickable-icon', icons: ['lucide-sliders-horizontal'] },
+		{ settingKey: 'searchSettingsButton', containerSelector: '.search-row .clickable-icon', icons: ['lucide-sliders-horizontal', 'lucide-ellipsis'] }, // Obsidian 1.16 uses the ellipsis
 		{ settingKey: 'mobileChevronsIcon', containerSelector: '.mobile-navbar .navbar-action-flair', icons: ['lucide-chevrons-up-down'] },
 	];
 
