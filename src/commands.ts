@@ -239,6 +239,12 @@ export function registerCommands(context: CommandContext) {
 		refresh();
 	});
 
+	registerToggleCommand(plugin, 'toggle-plugin-icons', 'Toggle plugin icons in settings', async () => {
+		settings.showPluginIcons = !settings.showPluginIcons;
+		await saveSettings();
+		refresh();
+	});
+
 	// Mobile toggle commands
 	registerToggleCommand(plugin, 'toggle-mobile-chevrons-icon', 'Toggle mobile chevrons icon', async () => {
 		settings.mobileChevronsIcon = !settings.mobileChevronsIcon;

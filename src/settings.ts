@@ -43,6 +43,7 @@ export interface UISettings {
 	addPropertyButton: boolean;
 	deemphasizeProperties: boolean;
 	instructions: boolean;
+	showPluginIcons: boolean;
 
 	// Mobile-specific settings (Show/Hide only)
 	mobileChevronsIcon: boolean;
@@ -153,6 +154,7 @@ export const DEFAULT_SETTINGS: UISettings = {
 	addPropertyButton: false,
 	deemphasizeProperties: false,
 	instructions: false,
+	showPluginIcons: false,
 
 	// Mobile-specific
 	mobileChevronsIcon: false,

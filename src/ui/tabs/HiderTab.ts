@@ -23,7 +23,7 @@ export class HiderTab extends TabRenderer {
 			'readingModeButton', 'bookmarkedButton', 'searchSettingsButton', 'vaultSwitcher',
 			'helpButton', 'helpButtonReplacement', 'settingsButton', 'vaultSwitcherBackgroundTransparency',
 			'tabListIcon', 'newTabIcon', 'tabCloseButton', 'statusBar', 'scrollBars',
-			'leftSidebarToggleButton', 'rightSidebarToggleButton', 'tooltips', 'instructions',
+			'leftSidebarToggleButton', 'rightSidebarToggleButton', 'tooltips', 'instructions', 'showPluginIcons',
 			'searchSuggestions', 'searchTermCounts', 'propertiesInReadingView', 'deemphasizeProperties',
 			'propertiesInHeading', 'addPropertyButton'
 		]);
@@ -201,6 +201,8 @@ export class HiderTab extends TabRenderer {
 		this.addToggleSetting(statusUIGroup, 'Hide tooltips', 'Hides all tooltips.', 'tooltips');
 
 		this.addToggleSetting(statusUIGroup, 'Hide instructions', 'Hides instructional tips in modals.', 'instructions');
+
+		this.addToggleSetting(statusUIGroup, 'Show plugin icons in settings', 'Show icons next to community plugins in the settings sidebar. Only plugins that include an icon have one to show.', 'showPluginIcons');
 
 		// ========================================
 		// Search

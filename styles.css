@@ -1982,3 +1982,10 @@ div.ui-tweaker-status-bar-row-hidden:not(div.ui-tweaker-status-bar-row-disabled)
 .ui-tweaker-subpage-list>.setting-item-group:first-child .setting-item:first-child {
 	border-top: none;
 }
+
+/* Obsidian hides the settings sidebar icon of every community plugin, in both the
+   plugin list and the settings search results. */
+.ui-tweaker-show-plugin-icons .vertical-tab-header-group-items[data-section="community-plugins"] .vertical-tab-nav-item-icon,
+.ui-tweaker-show-plugin-icons .setting-search-results[data-section="community-plugins"] .vertical-tab-nav-item-icon {
+	display: flex;
+}

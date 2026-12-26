@@ -53,6 +53,7 @@ UI Tweaker provides extensive control over Obsidian's interface with three visib
 - Right sidebar toggle button (Show/Hide/Reveal)
 - Tooltips
 - Instructions
+- Plugin icons in settings (Obsidian hides community plugin icons by default)
 
 ### Mobile Features
 

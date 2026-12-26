@@ -254,6 +254,11 @@ export class UITweakerSettingTab extends PluginSettingTab {
 								desc: 'Hides instructional tips in modals.',
 								control: { type: 'toggle' as const, key: 'instructions' },
 							},
+							{
+								name: 'Show plugin icons in settings',
+								desc: 'Show icons next to community plugins in the settings sidebar. Only plugins that include an icon have one to show.',
+								control: { type: 'toggle' as const, key: 'showPluginIcons' },
+							},
 						],
 					},
 					{
@@ -806,7 +811,7 @@ export class UITweakerSettingTab extends PluginSettingTab {
 		'readingModeButton', 'bookmarkedButton', 'searchSettingsButton', 'vaultSwitcher',
 		'helpButton', 'helpButtonReplacement', 'settingsButton', 'vaultSwitcherBackgroundTransparency',
 		'tabListIcon', 'newTabIcon', 'tabCloseButton', 'statusBar', 'scrollBars',
-		'leftSidebarToggleButton', 'rightSidebarToggleButton', 'tooltips', 'instructions',
+		'leftSidebarToggleButton', 'rightSidebarToggleButton', 'tooltips', 'instructions', 'showPluginIcons',
 		'searchSuggestions', 'searchTermCounts', 'propertiesInReadingView', 'deemphasizeProperties',
 		'propertiesInHeading', 'addPropertyButton',
 	];

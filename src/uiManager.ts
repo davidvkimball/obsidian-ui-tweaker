@@ -122,6 +122,10 @@ export class UIManager {
 
 		body.classList.toggle('hider-status', this.settings.statusBar);
 
+		// Obsidian copies body classes to its other windows, so this also reaches
+		// Settings when it opens in a window of its own.
+		body.classList.toggle('ui-tweaker-show-plugin-icons', this.settings.showPluginIcons);
+
 		// Scrollbars - now support Show/Hide/Reveal
 		this.applyVisibilityState(body, 'hider-scroll', this.settings.scrollBars);
 
